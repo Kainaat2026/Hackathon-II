@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.database import create_db_and_tables
-from app.routers import auth_router, todos_router
+from app.routers import auth_router, todos_router, chat_router
 
 settings = get_settings()
 
@@ -21,8 +21,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Todo API",
-    description="Phase II Todo Application API",
-    version="0.1.0",
+    description="Phase III Todo Application API with AI Chatbot",
+    version="0.2.0",
     lifespan=lifespan,
 )
 
@@ -38,6 +38,7 @@ app.add_middleware(
 # Include routers
 app.include_router(auth_router)
 app.include_router(todos_router)
+app.include_router(chat_router)
 
 
 @app.get("/health")

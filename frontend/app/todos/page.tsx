@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { todosApi, Todo } from '@/lib/api';
 import AddTodo from '@/components/AddTodo';
 import TodoList from '@/components/TodoList';
+import ChatPanel from '@/components/ChatPanel';
 
 export default function TodosPage() {
   const { user, loading: authLoading, logout } = useAuth();
@@ -58,6 +59,11 @@ export default function TodosPage() {
     setTodos((prev) => prev.filter((t) => t.id !== id));
   };
 
+  const handleTodoChange = () => {
+    // Refresh todos when chat modifies them
+    fetchTodos();
+  };
+
   if (authLoading || (!user && !authLoading)) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -67,9 +73,9 @@ export default function TodosPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <header className="bg-white shadow-sm">
-        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <h1 className="text-2xl font-bold text-gray-900">Todo App</h1>
           <div className="flex items-center gap-4">
             <span className="text-sm text-gray-600">{user?.email}</span>
@@ -83,25 +89,39 @@ export default function TodosPage() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-8">
-        {error && (
-          <div className="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
-            {error}
+      <main className="flex-1 max-w-7xl mx-auto px-4 py-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-[calc(100vh-140px)]">
+          {/* Todo List Panel */}
+          <div className="flex flex-col">
+            <h2 className="text-lg font-semibold text-gray-900 mb-4">My Todos</h2>
+
+            {error && (
+              <div className="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+                {error}
+              </div>
+            )}
+
+            <AddTodo onAdd={handleAdd} />
+
+            <div className="flex-1 overflow-y-auto">
+              {loading ? (
+                <div className="text-center py-12 text-gray-500">Loading todos...</div>
+              ) : (
+                <TodoList
+                  todos={todos}
+                  onToggle={handleToggle}
+                  onUpdate={handleUpdate}
+                  onDelete={handleDelete}
+                />
+              )}
+            </div>
           </div>
-        )}
 
-        <AddTodo onAdd={handleAdd} />
-
-        {loading ? (
-          <div className="text-center py-12 text-gray-500">Loading todos...</div>
-        ) : (
-          <TodoList
-            todos={todos}
-            onToggle={handleToggle}
-            onUpdate={handleUpdate}
-            onDelete={handleDelete}
-          />
-        )}
+          {/* Chat Panel */}
+          <div className="h-full">
+            <ChatPanel onTodoChange={handleTodoChange} />
+          </div>
+        </div>
       </main>
     </div>
   );

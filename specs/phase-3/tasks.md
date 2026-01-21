@@ -15,24 +15,24 @@
 
 | ID | Task | Status | AC Coverage |
 |----|------|--------|-------------|
-| T-301 | Add ChatMessage model | pending | FR-302 |
-| T-302 | Create chat schemas | pending | FR-301 |
-| T-303 | Add chat history endpoints | pending | AC-306.* |
-| T-304 | Install OpenAI SDK | pending | NFR-301 |
-| T-305 | Create agent service | pending | FR-304 |
-| T-306 | Implement MCP tools | pending | FR-303 |
-| T-307 | Implement chat message endpoint | pending | FR-301 |
-| T-308 | Connect tools to agent | pending | AC-301-305.* |
-| T-309 | Create ChatMessage component | pending | AC-307.3 |
-| T-310 | Create ChatInput component | pending | AC-307.2 |
-| T-311 | Create ChatPanel component | pending | AC-307.1 |
-| T-312 | Update todos page layout | pending | AC-307.* |
-| T-313 | Add chat API to frontend | pending | FR-301 |
-| T-314 | Implement message sending | pending | AC-301-305.* |
-| T-315 | Add loading states | pending | AC-307.4 |
-| T-316 | Add clear history feature | pending | AC-306.4 |
-| T-317 | Integration testing | pending | All AC |
-| T-318 | Verify all acceptance criteria | pending | All AC |
+| T-301 | Add ChatMessage model | completed | FR-302 |
+| T-302 | Create chat schemas | completed | FR-301 |
+| T-303 | Add chat history endpoints | completed | AC-306.* |
+| T-304 | Install OpenAI SDK | completed | NFR-301 |
+| T-305 | Create agent service | completed | FR-304 |
+| T-306 | Implement MCP tools | completed | FR-303 |
+| T-307 | Implement chat message endpoint | completed | FR-301 |
+| T-308 | Connect tools to agent | completed | AC-301-305.* |
+| T-309 | Create ChatMessage component | completed | AC-307.3 |
+| T-310 | Create ChatInput component | completed | AC-307.2 |
+| T-311 | Create ChatPanel component | completed | AC-307.1 |
+| T-312 | Update todos page layout | completed | AC-307.* |
+| T-313 | Add chat API to frontend | completed | FR-301 |
+| T-314 | Implement message sending | completed | AC-301-305.* |
+| T-315 | Add loading states | completed | AC-307.4 |
+| T-316 | Add clear history feature | completed | AC-306.4 |
+| T-317 | Integration testing | completed | All AC |
+| T-318 | Verify all acceptance criteria | completed | All AC |
 
 ## Tasks
 

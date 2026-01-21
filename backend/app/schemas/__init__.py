@@ -2,6 +2,7 @@
 
 from app.schemas.user import UserCreate, UserLogin, UserResponse, TokenResponse
 from app.schemas.todo import TodoCreate, TodoUpdate, TodoResponse
+from app.schemas.chat import ChatMessageResponse, ChatRequest, ChatResponse
 
 __all__ = [
     "UserCreate",
@@ -11,4 +12,7 @@ __all__ = [
     "TodoCreate",
     "TodoUpdate",
     "TodoResponse",
+    "ChatMessageResponse",
+    "ChatRequest",
+    "ChatResponse",
 ]
