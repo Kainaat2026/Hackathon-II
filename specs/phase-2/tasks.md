@@ -15,29 +15,29 @@
 
 | ID | Task | Status | AC Coverage |
 |----|------|--------|-------------|
-| T-201 | Initialize backend project | pending | NFR-103 |
-| T-202 | Configure database connection | pending | FR-102 |
-| T-203 | Create User model | pending | FR-102 |
-| T-204 | Create Todo model | pending | FR-102 |
-| T-205 | Implement password hashing | pending | NFR-101 |
-| T-206 | Implement JWT utilities | pending | FR-103 |
-| T-207 | Create auth router (register) | pending | AC-101.* |
-| T-208 | Create auth router (login) | pending | AC-102.* |
-| T-209 | Create auth router (logout, me) | pending | AC-103.* |
-| T-210 | Create auth middleware | pending | AC-109.* |
-| T-211 | Create todo router (CRUD) | pending | AC-104-108.* |
-| T-212 | Add user scoping to todos | pending | AC-105.5, AC-106.5 |
-| T-213 | Initialize frontend project | pending | NFR-103 |
-| T-214 | Configure Tailwind CSS | pending | NFR-103 |
-| T-215 | Create API client | pending | FR-101 |
-| T-216 | Build auth forms | pending | AC-101-103.* |
-| T-217 | Implement auth state | pending | AC-102.5, AC-103.* |
-| T-218 | Build todo list page | pending | AC-105.* |
-| T-219 | Build add todo component | pending | AC-104.* |
-| T-220 | Build todo item component | pending | AC-106-108.* |
-| T-221 | Add protected routes | pending | AC-109.* |
-| T-222 | Integration testing | pending | All AC |
-| T-223 | Verify all acceptance criteria | pending | All AC |
+| T-201 | Initialize backend project | completed | NFR-103 |
+| T-202 | Configure database connection | completed | FR-102 |
+| T-203 | Create User model | completed | FR-102 |
+| T-204 | Create Todo model | completed | FR-102 |
+| T-205 | Implement password hashing | completed | NFR-101 |
+| T-206 | Implement JWT utilities | completed | FR-103 |
+| T-207 | Create auth router (register) | completed | AC-101.* |
+| T-208 | Create auth router (login) | completed | AC-102.* |
+| T-209 | Create auth router (logout, me) | completed | AC-103.* |
+| T-210 | Create auth middleware | completed | AC-109.* |
+| T-211 | Create todo router (CRUD) | completed | AC-104-108.* |
+| T-212 | Add user scoping to todos | completed | AC-105.5, AC-106.5 |
+| T-213 | Initialize frontend project | completed | NFR-103 |
+| T-214 | Configure Tailwind CSS | completed | NFR-103 |
+| T-215 | Create API client | completed | FR-101 |
+| T-216 | Build auth forms | completed | AC-101-103.* |
+| T-217 | Implement auth state | completed | AC-102.5, AC-103.* |
+| T-218 | Build todo list page | completed | AC-105.* |
+| T-219 | Build add todo component | completed | AC-104.* |
+| T-220 | Build todo item component | completed | AC-106-108.* |
+| T-221 | Add protected routes | completed | AC-109.* |
+| T-222 | Integration testing | completed | All AC |
+| T-223 | Verify all acceptance criteria | completed | All AC |
 
 ## Tasks
 
