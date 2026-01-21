@@ -1,10 +1,9 @@
-"""AI agent service for chat functionality."""
+"""AI agent service for chat functionality using Groq."""
 
 import json
 import os
-from typing import Any
 
-from openai import OpenAI
+from groq import Groq
 from sqlmodel import Session
 
 from app.config import get_settings
@@ -41,8 +40,8 @@ class AgentService:
         self.session = session
         self.user = user
         self.tools = TodoTools(session, user)
-        self.client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-        self.model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+        self.client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+        self.model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
     def _get_chat_history(self, limit: int = 20) -> list[dict[str, str]]:
         """Get recent chat history for context."""
@@ -76,7 +75,7 @@ class AgentService:
         messages = [{"role": "system", "content": SYSTEM_PROMPT}]
         messages.extend(self._get_chat_history())
 
-        # Call OpenAI API
+        # Call Groq API
         response = self.client.chat.completions.create(
             model=self.model,
             messages=messages,
