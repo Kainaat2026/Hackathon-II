@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { Todo } from '@/lib/api';
 
 interface TodoItemProps {
@@ -10,7 +10,7 @@ interface TodoItemProps {
   onDelete: (id: string) => Promise<void>;
 }
 
-export default function TodoItem({ todo, onToggle, onUpdate, onDelete }: TodoItemProps) {
+function TodoItemComponent({ todo, onToggle, onUpdate, onDelete }: TodoItemProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState(todo.description);
   const [loading, setLoading] = useState(false);
@@ -146,3 +146,14 @@ export default function TodoItem({ todo, onToggle, onUpdate, onDelete }: TodoIte
     </div>
   );
 }
+
+// Memoize to prevent unnecessary re-renders when sibling todos change
+const TodoItem = memo(TodoItemComponent, (prevProps, nextProps) => {
+  return (
+    prevProps.todo.id === nextProps.todo.id &&
+    prevProps.todo.description === nextProps.todo.description &&
+    prevProps.todo.completed === nextProps.todo.completed
+  );
+});
+
+export default TodoItem;

@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import { ChatMessage as ChatMessageType } from '@/lib/api';
 
 interface ChatMessageProps {
@@ -7,7 +8,7 @@ interface ChatMessageProps {
   isLatest?: boolean;
 }
 
-export default function ChatMessage({ message, isLatest }: ChatMessageProps) {
+function ChatMessageComponent({ message, isLatest }: ChatMessageProps) {
   const isUser = message.role === 'user';
 
   return (
@@ -40,3 +41,8 @@ export default function ChatMessage({ message, isLatest }: ChatMessageProps) {
     </div>
   );
 }
+
+// Memoize to prevent unnecessary re-renders
+const ChatMessage = memo(ChatMessageComponent);
+
+export default ChatMessage;
