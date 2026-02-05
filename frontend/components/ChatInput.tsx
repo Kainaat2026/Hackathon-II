@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent, KeyboardEvent } from 'react';
+import { useState, FormEvent, KeyboardEvent, useRef, useEffect } from 'react';
 
 interface ChatInputProps {
   onSend: (message: string) => Promise<void>;
@@ -9,6 +9,13 @@ interface ChatInputProps {
 
 export default function ChatInput({ onSend, disabled }: ChatInputProps) {
   const [message, setMessage] = useState('');
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (!disabled && textareaRef.current) {
+      textareaRef.current.focus();
+    }
+  }, [disabled]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -27,23 +34,43 @@ export default function ChatInput({ onSend, disabled }: ChatInputProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2 p-3 border-t bg-white">
+    <form
+      onSubmit={handleSubmit}
+      className="flex gap-2 p-3 border-t bg-white rounded-b-lg"
+      role="form"
+      aria-label="Send a message to AI assistant"
+    >
       <textarea
+        ref={textareaRef}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder="Type a message..."
         disabled={disabled}
         rows={1}
-        className="flex-1 px-3 py-2 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
+        aria-label="Message input"
+        aria-describedby="chat-input-hint"
+        className="
+          flex-1 px-3 py-2 border border-gray-300 rounded-lg resize-none
+          transition-all duration-200
+          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+          disabled:opacity-50 disabled:bg-gray-50
+        "
       />
       <button
         type="submit"
         disabled={!message.trim() || disabled}
-        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        aria-label={disabled ? 'Sending message...' : 'Send message'}
+        className="
+          px-4 py-2 bg-blue-600 text-white rounded-lg
+          transition-all duration-200
+          hover:bg-blue-700 active:scale-95
+          focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
+          disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100
+        "
       >
         {disabled ? (
-          <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24" aria-hidden="true">
             <circle
               className="opacity-25"
               cx="12"
@@ -60,7 +87,7 @@ export default function ChatInput({ onSend, disabled }: ChatInputProps) {
             />
           </svg>
         ) : (
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -70,6 +97,9 @@ export default function ChatInput({ onSend, disabled }: ChatInputProps) {
           </svg>
         )}
       </button>
+      <p id="chat-input-hint" className="sr-only">
+        Press Enter to send, Shift+Enter for new line
+      </p>
     </form>
   );
 }
